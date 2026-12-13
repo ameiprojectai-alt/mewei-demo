@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#101a2b">
+<title>MEWEi — Dual World Demo</title>
+<style>
+:root{--bg:#0d1524;--panel:#17243a;--panel2:#1d2d47;--ink:#f4f7ff;--muted:#a9b7ce;--blue:#83b8ff;--pink:#e9a6d1;--line:#30425e;--gold:#f2d38b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0%,#26395b 0,#0d1524 48%);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Kaku Gothic ProN",Meiryo,sans-serif;min-height:100vh}button{font:inherit;cursor:pointer;color:inherit}.app{max-width:760px;margin:auto;min-height:100vh;padding:0 16px 100px}.top{padding:22px 4px 14px;display:flex;justify-content:space-between;align-items:center}.brand{font-size:25px;font-weight:800;letter-spacing:.16em}.sub{font-size:10px;color:var(--muted);letter-spacing:.2em}.coin{background:#24334d;border:1px solid #536784;border-radius:20px;padding:8px 12px;font-size:12px}.hero{padding:24px 20px;border:1px solid #405474;border-radius:24px;background:linear-gradient(135deg,#263c5d,#17243a 65%,#382c4c);box-shadow:0 16px 40px #0004}.eyebrow{color:var(--blue);font-size:11px;letter-spacing:.2em}.hero h1{font-size:27px;margin:8px 0}.hero p{color:#d1dced;line-height:1.7;font-size:13px;margin:0}.section{margin-top:22px}.section h2{font-size:16px;margin:0 0 12px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.world{border:1px solid var(--line);border-radius:20px;padding:16px;min-height:160px;text-align:left;background:linear-gradient(150deg,#213654,#17243a);display:flex;flex-direction:column;justify-content:space-between}.world.uzume{background:linear-gradient(150deg,#3a3155,#1b2940)}.world .symbol{font-size:27px}.world strong{font-size:18px}.world small{color:var(--muted);line-height:1.5}.pill{font-size:10px;color:var(--gold);border:1px solid #8c784c;border-radius:20px;padding:4px 8px;align-self:flex-start}.card{background:#17243a;border:1px solid var(--line);border-radius:18px;padding:16px;margin-top:12px}.muted{color:var(--muted);font-size:12px;line-height:1.7}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.btn{border:1px solid #536784;background:#263b59;border-radius:13px;padding:11px 14px;font-size:13px}.btn.primary{background:#d6e8ff;color:#10213a;border-color:#d6e8ff;font-weight:700}.btn.ghost{background:transparent}.btn:disabled{opacity:.4;cursor:not-allowed}.nav{position:fixed;bottom:0;left:0;right:0;background:#101a2bf2;border-top:1px solid var(--line);display:flex;justify-content:center;gap:5px;padding:9px 8px calc(9px + env(safe-area-inset-bottom));backdrop-filter:blur(16px);z-index:5}.nav button{flex:1;max-width:140px;background:transparent;border:0;color:var(--muted);padding:8px 2px;border-radius:12px;font-size:11px}.nav button.active{background:#263b59;color:white}.nav span{display:block;font-size:17px;margin-bottom:3px}.screen{display:none}.screen.active{display:block}.avatar{width:86px;height:86px;border-radius:50%;margin:12px auto;background:linear-gradient(135deg,#a7c9f4,#eab8dc);display:grid;place-items:center;color:#23344d;font-size:36px;border:3px solid #f1e7ff}.center{text-align:center}.field{display:flex;align-items:center;gap:10px;background:#20314b;padding:12px;border-radius:12px;margin:8px 0}.field input{background:transparent;color:white;border:0;outline:0;min-width:0;flex:1;font:inherit}.feeditem{border-bottom:1px solid var(--line);padding:12px 0}.map{height:220px;border-radius:16px;background:linear-gradient(30deg,#1c3440,#253b53);position:relative;overflow:hidden;border:1px solid #456078}.map:before,.map:after{content:"";position:absolute;background:#56726d55;transform:rotate(-25deg);width:140%;height:32px;top:48%;left:-20%}.map:after{transform:rotate(35deg);top:20%;height:20px}.pin{position:absolute;z-index:1;background:#f1d58e;color:#28344a;border-radius:18px;padding:7px 10px;font-size:11px}.pin.one{top:32%;left:22%}.pin.two{top:64%;left:60%}.fieldgame{height:210px;border-radius:16px;background:radial-gradient(circle at 50% 40%,#687c70,#263e4b 60%,#18283a);display:grid;place-items:center;font-size:42px;border:1px solid #526c72}.notice{font-size:11px;color:#a9b7ce;margin-top:12px;line-height:1.6}footer{text-align:center;color:#71819b;font-size:10px;padding:26px 0}
+</style>
+</head>
+<body>
+<div class="app">
+<header class="top"><div><div class="brand">MEWEi</div><div class="sub">TWO WORLDS, ONE YOU.</div></div><div class="coin">✧ AME COIN <b id="coins">100</b></div></header>
+<main>
+<section id="home" class="screen active">
+<div class="hero"><div class="eyebrow">WELCOME TO MEWEi</div><h1>世界は、ふたつ。<br>あなたは、ひとり。</h1><p>現実とつながる世界「MURAKUMO」と、冒険が広がる世界「UZUME」。あなたのペースで、ふたつの世界を旅しよう。</p></div>
+<div class="section"><h2>WORLD SELECT</h2><div class="grid">
+<button class="world" data-go="murakumo"><span class="symbol">🌸</span><span><strong>MURAKUMO</strong><br><small>現実世界と位置情報でつながる、もうひとつの日常。</small></span><span class="pill">REAL LINK</span></button>
+<button class="world uzume" data-go="uzume"><span class="symbol">🌙</span><span><strong>UZUME</strong><br><small>探索・クエスト・仲間との冒険が待つ幻想世界。</small></span><span class="pill">FANTASY RPG</span></button>
+</div></div>
+<div class="card"><b>今日のMEWEi</b><p class="muted">まずはアバターを作成して、あなたの世界を始めよう。</p><div class="actions"><button class="btn primary" data-go="avatar">アバターを確認する</button></div></div>
+</section>
+<section id="avatar" class="screen">
+<div class="hero"><div class="eyebrow">MY AVATAR</div><h1>あなたの分身をつくろう</h1><p>最初のアバターは無料。2Dまたは3Dを選んで作成します。作成後の形式変更・無料での追加作成はできません。</p></div>
+<div class="card center"><div class="avatar">✦</div><div id="avatarStatus"><b>まだアバターがいません</b><p class="muted">最初のアバター形式を選択してください。</p></div><div class="actions" style="justify-content:center"><button class="btn primary" id="make2d">2Dで作成</button><button class="btn" id="make3d">3Dで作成</button></div><p class="notice">※このデモでは見た目の選択を簡略化しています。作成後は選択形式がアカウントに記録されます。</p></div>
+<div class="card"><b>アカウント共通インベントリ</b><p class="muted">所持アイテムはアカウントで共有。装備・見た目の設定はアバターごとに管理する想定です。</p><div class="actions"><span class="pill">🌸 桜の髪飾り</span><span class="pill">🧥 旅人の羽織</span></div></div>
+</section>
+<section id="murakumo" class="screen">
+<div class="hero"><div class="eyebrow">REAL-WORLD LINKED WORLD</div><h1> MURAKUMO</h1><p>現実の場所とバーチャルな体験が重なる世界。街を歩き、スポットを見つけ、思い出を残そう。</p></div>
+<div class="card"><div class="map"><span class="pin one">🌸 桜のスポット</span><span class="pin two">📷 フォトポイント</span></div><p class="muted">デモ用マップです。実際のGPS・地図連携はまだ行っていません。</p><div class="actions"><button class="btn primary" id="spot">スポットを発見</button><button class="btn ghost" id="photo">アバター写真を撮る</button></div><p id="murakumoMsg" class="notice">位置情報共有は初期設定OFF。実装時は許可を得た場合のみ利用します。</p></div>
+</section>
+<section id="uzume" class="screen">
+<div class="hero"><div class="eyebrow">FANTASY RPG WORLD</div><h1>UZUME</h1><p>知らない景色、隠された道、まだ見ぬ仲間。自分の足で世界を切り開こう。</p></div>
+<div class="card"><div class="fieldgame" id="field">🌲　🧙　🌙</div><p class="muted center">古い森 — はじまりのフィールド</p><div class="actions" style="justify-content:center"><button class="btn" data-move="north">↑</button></div><div class="actions" style="justify-content:center"><button class="btn" data-move="west">←</button><button class="btn" data-move="south">↓</button><button class="btn" data-move="east">→</button></div><div class="actions"><button class="btn primary" id="quest">クエストを確認</button><button class="btn" id="explore">周囲を探索</button></div><p id="uzumeMsg" class="notice">移動してフィールドを探索しよう。</p></div>
+</section>
+<section id="social" class="screen">
+<div class="hero"><div class="eyebrow">COMMON HOME</div><h1>HOME / みんなの広場</h1><p>2D・3Dユーザーが同じフィードで交流できる共通ソーシャルエリア。</p></div>
+<div class="card"><b>みんなの投稿</b><div class="feeditem"><b>🌸 sakura_trip</b><p class="muted">MURAKUMOで春の気配を見つけたよ。</p><button class="btn like">♡ いいね <span>3</span></button></div><div class="feeditem"><b>🌙 yoru_no_tabi</b><p class="muted">UZUMEの森で新しい道を発見！</p><button class="btn like">♡ いいね <span>8</span></button></div></div>
+<div class="card"><b>フレンド</b><p class="muted">フレンド機能・メッセージは今後の実装予定です。</p><button class="btn" id="friend">デモ通知を確認</button></div>
+</section>
+<section id="profile" class="screen">
+<div class="hero"><div class="eyebrow">ACCOUNT</div><h1>プロフィール</h1><p>アカウント情報とデモ設定。</p></div>
+<div class="card"><div class="field"><label>ニックネーム</label><input id="nickname" value="MOE" maxlength="16"></div><p class="muted">アバター形式：<b id="format">未作成</b></p><p class="muted">AME COIN：<b id="coinProfile">100</b></p><button class="btn" id="extra">追加アバター（デモ購入・50 COIN）</button><p class="notice">追加アバター購入はデモ内の仮処理です。実際の決済はありません。</p><button class="btn ghost" id="reset">デモデータをリセット</button></div>
+</section>
+</main>
+</div>
+<nav class="nav">
+<button class="active" data-tab="home"><span>⌂</span>HOME</button><button data-tab="avatar"><span>✧</span>AVATAR</button><button data-tab="social"><span>♡</span>SOCIAL</button><button data-tab="profile"><span>☷</span>PROFILE</button>
+</nav>
+<script>
+(()=>{
+const $=s=>document.querySelector(s);const $$=s=>[...document.querySelectorAll(s)];
+let state={coins:100,format:null,extra:0,likes:[3,8],nickname:"MOE"};
+try{const saved=JSON.parse(localStorage.getItem("mewei-demo-v1")||"null");if(saved)state={...state,...saved}}catch(e){}
+function save(){try{localStorage.setItem("mewei-demo-v1",JSON.stringify(state))}catch(e){}}
+function update(){ $("#coins").textContent=state.coins;$("#coinProfile").textContent=state.coins;$("#format").textContent=state.format||"未作成";$("#nickname").value=state.nickname;$("#avatarStatus").innerHTML=state.format?`<b>${state.format}アバターを作成済み</b><p class="muted">あなたの最初のアバターです。</p>`:`<b>まだアバターがいません</b><p class="muted">最初のアバター形式を選択してください。</p>`;$("#make2d").disabled=!!state.format;$("#make3d").disabled=!!state.format;$$(".like").forEach((b,i)=>b.querySelector("span").textContent=state.likes[i]||0)}
+function go(id){$$(".screen").forEach(s=>s.classList.toggle("active",s.id===id));$$(".nav button").forEach(b=>b.classList.toggle("active",b.dataset.tab===id));window.scrollTo({top:0,behavior:"smooth"})}
+document.addEventListener("click",e=>{const nav=e.target.closest("[data-go],[data-tab]");if(nav){go(nav.dataset.go||nav.dataset.tab);return}});
+$("#make2d").onclick=()=>create("2D");$("#make3d").onclick=()=>create("3D");
+function create(f){if(state.format)return;state.format=f;save();update();alert(f+"アバターを作成しました！")}
+$("#spot").onclick=()=>$("#murakumoMsg").textContent="桜のスポットを発見！ 現実のGPSを使わないデモ上の演出です。";
+$("#photo").onclick=()=>$("#murakumoMsg").textContent="📷 アバター写真を撮影しました（デモ）。";
+$$("[data-move]").forEach(b=>b.onclick=()=>$("#uzumeMsg").textContent={north:"北へ進んだ。木々の間に小道が見える。",south:"南へ進んだ。小さな泉を見つけた。",east:"東へ進んだ。遠くに灯りが見える。",west:"西へ進んだ。古い石碑がある。"}[b.dataset.move]);
+$("#quest").onclick=()=>$("#uzumeMsg").textContent="クエスト：森の入口を調査しよう。目的地を探してみよう！";
+$("#explore").onclick=()=>$("#uzumeMsg").textContent="探索成功！ 薬草を1つ見つけた（デモ演出）。";
+$$(".like").forEach((b,i)=>b.onclick=()=>{state.likes[i]=(state.likes[i]||0)+1;save();update()});
+$("#friend").onclick=()=>alert("フレンド機能は開発予定です。");
+$("#nickname").oninput=e=>{state.nickname=e.target.value;save()};
+$("#extra").onclick=()=>{if(!state.format){alert("先に最初のアバターを作成してください。");return}if(state.coins<50){alert("AME COINが足りません。");return}state.coins-=50;state.extra++;save();update();alert("追加アバター枠を購入しました（デモ）。")};
+$("#reset").onclick=()=>{if(confirm("デモデータを初期状態に戻しますか？")){state={coins:100,format:null,extra:0,likes:[3,8],nickname:"MOE"};save();update();go("home")}};
+update();
+})();
+</script>
+</body></html>
